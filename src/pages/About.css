@@ -1,0 +1,21 @@
+.about {
+  --accent: var(--green);
+}
+
+.about .page-section__body {
+  max-width: 609px;
+  margin-left: auto;
+}
+
+.about__heading {
+  margin: 0 0 11px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--green);
+}
+
+@media (max-width: 1100px) {
+  .about .page-section__body {
+    margin-right: auto;
+  }
+}

@@ -1,0 +1,65 @@
+.page-section + .page-section {
+  margin-top: 46px;
+}
+
+.page-section__body p {
+  margin: 0 0 27px;
+}
+
+.page-section__body p:last-child {
+  margin-bottom: 0;
+}
+
+/* Lists from the design are right-aligned with a leading bullet. */
+.page-section__body ul {
+  margin: 0 0 27px;
+  padding: 0;
+  list-style: none;
+}
+
+.page-section__body li::before {
+  content: '• ';
+}
+
+/* Loose Markdown lists (blank lines between items) wrap each item in <p>; keep the bullet on its line. */
+.page-section__body li > p {
+  display: inline;
+  margin: 0;
+}
+
+.page-section__image {
+  display: block;
+  width: 100%;
+  margin-top: 37px;
+  object-fit: cover;
+}
+
+.page-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 198px);
+  justify-content: end;
+  gap: 12px;
+  margin: 40px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.page-gallery img {
+  display: block;
+  width: 198px;
+  height: 283px;
+  object-fit: cover;
+}
+
+.page-gallery span {
+  display: block;
+  margin-top: 6px;
+  font-size: 16px;
+  text-align: center;
+}
+
+@media (max-width: 1100px) {
+  .page-gallery {
+    justify-content: center;
+  }
+}

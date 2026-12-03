@@ -1,0 +1,130 @@
+.merch {
+  --accent: var(--rust);
+  color: var(--ink-soft);
+}
+
+.merch .page-section__body {
+  max-width: 609px;
+  margin-left: auto;
+}
+
+.merch .page-section:first-child {
+  margin-bottom: 27px;
+}
+
+.merch__status {
+  text-align: center;
+}
+
+.merch__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 198px);
+  justify-content: end;
+  gap: 13px 12px;
+  margin: 0 0 40px;
+  padding: 0;
+  list-style: none;
+}
+
+.merch-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.merch-card__image {
+  width: 198px;
+  height: 283px;
+}
+
+.merch-card__name {
+  margin: 10px 0 2px;
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.merch-card__price {
+  margin: 0 0 10px !important;
+  font-weight: 700;
+  color: var(--rust);
+}
+
+.merch-card__add {
+  --accent: var(--rust);
+  min-width: 150px;
+  height: 38px;
+  color: var(--paper);
+  font-size: 18px;
+}
+
+.merch-card__in-cart {
+  margin: 0 0 10px;
+  font-weight: 700;
+  color: var(--rust);
+  line-height: 27px;
+}
+
+.merch-card__remove {
+  --accent: transparent;
+  border: 1px solid var(--rust);
+  color: var(--rust);
+}
+
+.merch__rule {
+  width: 60px;
+  height: 2px;
+  margin: 0 -60px 14px auto;
+  border: 0;
+  background: var(--placeholder);
+}
+
+.merch .merch__howto {
+  max-width: 307px;
+  margin: 80px auto 60px;
+  text-align: center;
+}
+
+.merch .merch__howto .page-section__body {
+  margin: 0;
+}
+
+.merch__howto-heading {
+  margin: 0 0 27px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* "**Спосіб 1:** …" — the method label sits on its own line in the accent colour, as in the design. */
+.merch__howto strong {
+  display: block;
+  font-weight: 400;
+  color: var(--rust);
+}
+
+@media (max-width: 1100px) {
+  .merch .page-section__body {
+    margin-right: auto;
+  }
+
+  .merch__grid {
+    justify-content: center;
+  }
+
+  .merch-card__in-cart {
+  margin: 0 0 10px;
+  font-weight: 700;
+  color: var(--rust);
+  line-height: 27px;
+}
+
+.merch-card__remove {
+  --accent: transparent;
+  border: 1px solid var(--rust);
+  color: var(--rust);
+}
+
+.merch__rule {
+    margin: 0 auto 14px;
+  }
+}

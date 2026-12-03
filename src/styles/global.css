@@ -1,0 +1,102 @@
+:root {
+  --paper: #fdf7e1;
+  --ink: #000;
+  --ink-soft: #202020;
+  --placeholder: #d9d9d9;
+  --green: #4a8d5c;
+  --blue: #8aa3b6;
+  --rust: #8e3a21;
+  --gold: #d1ad66;
+  --grey: #8e8e8e;
+  --frame: 1152px;
+
+  --font-serif: 'Palatino Linotype', Palatino, 'Book Antiqua', 'URW Palladio L', serif;
+  --font-ui: 'Roboto Flex', system-ui, sans-serif;
+
+  font-family: var(--font-serif);
+  font-size: 20px;
+  line-height: normal;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+.text-link {
+  color: var(--accent, var(--green));
+  text-decoration: underline;
+  text-decoration-skip-ink: none;
+}
+
+.pill-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 179px;
+  height: 44px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 84px;
+  background: var(--accent, var(--ink-soft));
+  color: var(--ink);
+  font: inherit;
+  font-size: 20px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: filter 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.pill-button:hover:not(:disabled) {
+  filter: brightness(1.05);
+  box-shadow: 0 6px 18px rgba(32, 32, 32, 0.18);
+  transform: translateY(-1px);
+}
+
+.pill-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.form-error {
+  color: var(--rust);
+}
+
+.form-note {
+  color: var(--grey);
+  font-size: 16px;
+}
+
+.placeholder-image {
+  background: var(--placeholder);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.content-status {
+  text-align: center;
+}

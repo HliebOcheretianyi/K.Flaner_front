@@ -34,3 +34,23 @@
 ## Особливість проєкту
 
 Інтеграція платіжної системи для придбання цифрових випусків і мерчу, а також можливість фінансової підтримки часопису та благодійного фонду Frontline.Care. Після успішної оплати система автоматично обробляє замовлення та надсилає користувачеві електронний лист із придбаним цифровим випуском.
+
+## Локальний запуск фронтенду
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
+```
+
+Dev-сервер Vite проксує запити (див. `vite.config.js`, змінні — у `.env.example`):
+
+| Префікс | Куди | Призначення |
+|---|---|---|
+| `/api/*` | K.Flaner_back (`BACKEND_PROXY_TARGET`, за замовчуванням `http://localhost:8000`) | авторизація, `/api/me/products/`, випуски (`/api/issues/…`, PDF — `/api/issues/<n>/download/`), тексти сторінок (`/api/pages/<slug>/`), контакти й соцмережі (`/api/site/`) |
+| `/pm/*` | payment-manager (`PAYMENT_PROXY_TARGET`, за замовчуванням `http://localhost:8080`) | `GET /products`, `GET /products/{id}`, `POST /payment/mono/invoice` |
+
+payment-manager не віддає CORS-заголовків, тому у продакшені `/pm` теж має обслуговуватися з того ж домену (reverse proxy) або в payment-manager треба додати CORS.
+
+Тексти сторінок «Про нас», «Лист», «Мерч», «Як долучитися» і блок «Як завантажити випуск?» приходять з K.Flaner_back у Markdown і редагуються в Django admin. Випуски, їхні обкладинки, галерея й суми внеску теж керуються з адмінки; мерч — продукти payment-manager.
+
+Оплата: фронтенд створює інвойс Monobank через `POST /payment/mono/invoice` (Bearer access token з K.Flaner_back) і перенаправляє на `pageUrl`. Після оплати Monobank повертає на `/payment/result`; покупки з’являються в `/account`, коли consumer K.Flaner_back обробить подію з Kafka.

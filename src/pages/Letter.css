@@ -1,0 +1,119 @@
+/* Positions come from the 1152×1625 "Лого" frame, expressed as offsets from its centre line (x = 576). */
+.letter {
+  overflow: hidden;
+}
+
+.letter__canvas {
+  position: relative;
+  height: 1625px;
+}
+
+.letter__canvas > * {
+  position: absolute;
+}
+
+.letter__salute {
+  left: calc(50% - 609px);
+  top: -30px;
+  width: 1391px;
+  height: 1672px;
+  max-width: none;
+}
+
+.letter__building {
+  left: calc(50% - 212px);
+  top: 1264px;
+  width: 425px;
+  height: 404px;
+  object-fit: cover;
+  object-position: bottom;
+}
+
+.letter__paper {
+  left: calc(50% - 213px);
+  width: 425px;
+  height: 633px;
+  object-fit: cover;
+}
+
+.letter__paper--top {
+  top: 0;
+}
+
+.letter__paper--bottom {
+  top: 631px;
+}
+
+/* Runs down both paper strips; a trailing italic-only paragraph is the sign-off, pinned above the signature. */
+.letter__text {
+  left: calc(50% - 150px);
+  top: 35px;
+  display: flex;
+  flex-direction: column;
+  width: 319px;
+  min-height: 1499px;
+}
+
+.letter__text p {
+  margin: 0 0 27px;
+}
+
+.letter__text p:last-child:has(> em:only-child) {
+  margin: auto 0 0 119px;
+  white-space: nowrap;
+}
+
+.letter__text p:last-child > em:only-child {
+  font-style: normal;
+}
+
+.letter__signature {
+  left: calc(50% - 67px);
+  top: 1547px;
+  width: 253px;
+  height: 51px;
+  object-fit: cover;
+}
+
+/* Anchored by the arrow's right edge (x = 1130 in the frame) so font width can't shift it. */
+.letter__home {
+  right: calc(50% - 554px);
+  top: 1325px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 60px;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+  transition: text-shadow 0.2s, transform 0.2s;
+}
+
+.letter__home img {
+  width: 51px;
+  height: 29.46px;
+}
+
+.letter__home:hover {
+  text-shadow: 0 0 16px rgba(209, 173, 102, 0.9);
+  transform: translateX(4px);
+}
+
+@media (max-width: 1000px) {
+  .letter__home {
+    left: 50%;
+    right: auto;
+    top: auto;
+    bottom: 0;
+    transform: translateX(-50%);
+    font-size: 40px;
+  }
+
+  .letter__canvas {
+    height: 1700px;
+  }
+
+  .letter__home:hover {
+    transform: translateX(-50%);
+  }
+}

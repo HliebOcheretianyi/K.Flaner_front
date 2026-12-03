@@ -1,0 +1,37 @@
+.join {
+  --accent: var(--gold);
+  max-width: 586px;
+  margin-left: auto;
+}
+
+.join .page-section + .page-section {
+  margin-top: 20px;
+}
+
+.join__heading {
+  margin: 0 0 30px;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--gold);
+  text-align: center;
+}
+
+.join .page-section__body li + li {
+  margin-top: 0;
+}
+
+/* The second list ("if you're not a student") is spaced like separate paragraphs in the design. */
+.join .page-section:last-child li + li {
+  margin-top: 27px;
+}
+
+@media (max-width: 1100px) {
+  .join {
+    margin: 0 auto;
+  }
+
+  .join__heading {
+    font-size: 28px;
+  }
+}
