@@ -1,0 +1,74 @@
+.modal {
+  width: min(480px, calc(100vw - 32px));
+  padding: 0;
+  border: 0;
+  border-radius: 28px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 24px 60px rgba(32, 32, 32, 0.35);
+}
+
+.modal::backdrop {
+  background: rgba(32, 32, 32, 0.45);
+  backdrop-filter: blur(2px);
+}
+
+.modal[open] {
+  animation: modal-in 0.18s ease-out;
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.modal__body {
+  position: relative;
+  padding: 36px 32px 32px;
+  text-align: center;
+}
+
+.modal__close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  border: 0;
+  background: none;
+  font-size: 28px;
+  line-height: 1;
+  color: var(--grey);
+  cursor: pointer;
+}
+
+.modal__close:hover {
+  color: var(--ink);
+}
+
+.modal__title {
+  margin: 0 0 8px;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.modal__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.modal__actions .pill-button {
+  width: 100%;
+  max-width: 340px;
+  margin: 0;
+  padding: 0 16px;
+  white-space: nowrap;
+}
+
+.modal__secondary {
+  --accent: transparent;
+  border: 1px solid var(--ink-soft) !important;
+}

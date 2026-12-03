@@ -1,0 +1,78 @@
+.lamp {
+  position: absolute;
+  left: -243px;
+  top: -174px;
+  width: 825px;
+  height: 881px;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.lamp__layer {
+  position: absolute;
+}
+
+.lamp__graphic {
+  position: absolute;
+}
+
+.lamp__graphic img,
+.lamp__dot {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+.lamp__rotated {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  container-type: size;
+}
+
+.lamp__rotated-inner {
+  position: relative;
+  flex: none;
+}
+
+.lamp__bar {
+  background: var(--ink-soft);
+}
+
+.lamp__rotated-inner > .lamp__bar {
+  width: 100%;
+  height: 100%;
+}
+
+.lamp__link {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  font-size: 25px;
+  line-height: normal;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--ink);
+  text-decoration: none;
+  pointer-events: auto;
+  transition: color 0.2s, text-shadow 0.2s;
+}
+
+.lamp__link:hover,
+.lamp__link:focus-visible {
+  color: var(--accent);
+}
+
+.lamp__link--home {
+  font-weight: 700;
+  --accent: var(--ink-soft);
+}
+
+.lamp__link--home:hover {
+  text-shadow: 0 0 12px rgba(32, 32, 32, 0.35);
+}
