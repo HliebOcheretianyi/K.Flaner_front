@@ -1,0 +1,136 @@
+.home {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: var(--frame);
+  min-height: max(700px, 100vh);
+  margin: 0 auto;
+  padding: 81px 31px 60px;
+}
+
+.home__nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+}
+
+.home__pill {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 193px;
+  height: 52px;
+  color: var(--ink);
+  font-size: 25px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.2s, filter 0.2s;
+}
+
+.home__pill img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.home__pill span {
+  position: relative;
+}
+
+.home__pill:hover {
+  transform: translateY(-2px);
+  filter: drop-shadow(0 4px 8px rgba(32, 32, 32, 0.2));
+}
+
+.home__wordmark {
+  display: block;
+  width: min(1028px, 100%);
+  margin-top: 71px;
+  border-radius: 24px;
+  transition: filter 0.25s;
+}
+
+.home__wordmark img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1028 / 206;
+  object-fit: cover;
+}
+
+.home__wordmark:hover,
+.home__wordmark:focus-visible {
+  filter: drop-shadow(0 0 14px rgba(209, 173, 102, 0.9));
+}
+
+.home__tagline {
+  width: min(586px, 100%);
+  min-height: 3.6em;
+  margin: 15px 0 0;
+  text-align: center;
+}
+
+.home__cta {
+  width: 318px;
+  height: 54px;
+  margin-top: 15px;
+  border: 0;
+  border-radius: 84px;
+  background: var(--ink-soft);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.home__cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(32, 32, 32, 0.25);
+}
+
+.home__flaneur {
+  position: absolute;
+  left: 3.73%;
+  bottom: 6.32%;
+  width: 90px;
+  height: 170px;
+}
+
+@media (max-width: 1100px) {
+  .home__nav {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 760px) {
+  .home {
+    padding: 32px 16px 140px;
+  }
+
+  .home__pill {
+    width: 150px;
+    height: 40px;
+    font-size: 18px;
+  }
+
+  .home__wordmark {
+    margin-top: 40px;
+  }
+
+  .home__tagline {
+    font-size: 16px;
+  }
+
+  .home__cta {
+    width: 240px;
+  }
+
+  .home__flaneur {
+    width: 54px;
+    height: 102px;
+    bottom: 16px;
+  }
+}
